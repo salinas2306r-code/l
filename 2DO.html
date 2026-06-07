@@ -8,39 +8,37 @@
 <style>
 body{
 font-family:Arial,sans-serif;
-background:#f4fff0;
+background:#f0ffe8;
 margin:0;
-padding:0;
 }
 
 header{
 background:#7ED957;
 color:white;
 text-align:center;
-padding:25px;
+padding:20px;
 }
 
 section{
 background:white;
 width:90%;
-max-width:1000px;
+max-width:900px;
 margin:20px auto;
 padding:20px;
-border-radius:15px;
+border-radius:10px;
 box-shadow:0 0 10px rgba(0,0,0,.1);
 }
 
 h2{
-color:#4a8f2f;
+color:#4c9a2a;
 }
 
 input{
 width:100%;
-padding:12px;
-margin-top:5px;
-margin-bottom:15px;
+padding:10px;
+margin:5px 0 15px;
 border:1px solid #ccc;
-border-radius:8px;
+border-radius:5px;
 }
 
 button{
@@ -48,90 +46,54 @@ background:#7ED957;
 color:white;
 border:none;
 padding:12px 20px;
-border-radius:8px;
+border-radius:5px;
 cursor:pointer;
-font-size:16px;
 }
 
 button:hover{
-background:#63c245;
+background:#66c145;
 }
 
-.tarjetas{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;
-}
-
-.tarjeta{
+.resultado{
 background:#eefbe7;
 padding:15px;
-border-radius:10px;
-text-align:center;
-}
-
-.barra{
-width:100%;
-height:30px;
-background:#ddd;
-border-radius:20px;
-overflow:hidden;
+border-radius:8px;
 margin-top:15px;
 }
 
-.progreso{
-height:100%;
-background:#7ED957;
-width:0%;
-transition:1s;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-}
-
-th{
-background:#7ED957;
-color:white;
-}
-
-th,td{
-padding:10px;
-border:1px solid #ddd;
-text-align:center;
-}
-
 footer{
-text-align:center;
-padding:20px;
 background:#7ED957;
 color:white;
+text-align:center;
+padding:15px;
 margin-top:20px;
 }
 </style>
-
 </head>
+
 <body>
 
 <header>
-<h1>🛒 SIMULADOR DE PRECIOS DE ALIMENTOS</h1>
+<h1>🛒 Simulador de Precios de Alimentos</h1>
 <p>Computación Científica I</p>
 <p>Carrera de Matemática</p>
 <p>Estudiante: Salinas Ramos Diego</p>
 </header>
 
 <section>
+
 <h2>Contexto</h2>
+
 <p>
-Este simulador permite analizar cómo el aumento de precios de los
-alimentos afecta el presupuesto familiar y el poder adquisitivo.
+Este simulador permite analizar cómo el incremento de precios
+de los alimentos afecta el presupuesto familiar.
 </p>
+
 </section>
 
 <section>
 
-<h2>Ingreso de Datos</h2>
+<h2>Datos del Producto</h2>
 
 <label>Producto</label>
 
@@ -139,7 +101,7 @@ alimentos afecta el presupuesto familiar y el poder adquisitivo.
 type="text"
 id="producto"
 list="productos"
-placeholder="Escriba un producto..."
+placeholder="Escriba un alimento..."
 >
 
 <datalist id="productos">
@@ -154,44 +116,20 @@ placeholder="Escriba un producto..."
 <option value="Pescado">
 <option value="Huevos">
 <option value="Pan">
-<option value="Harina">
-<option value="Fideo">
-<option value="Avena">
-<option value="Quinua">
 <option value="Tomate">
 <option value="Cebolla">
 <option value="Zanahoria">
 <option value="Lechuga">
-<option value="Espinaca">
-<option value="Brócoli">
-<option value="Repollo">
-<option value="Pepino">
 <option value="Manzana">
 <option value="Naranja">
-<option value="Mandarina">
 <option value="Banano">
 <option value="Papaya">
 <option value="Piña">
-<option value="Sandía">
-<option value="Uva">
-<option value="Durazno">
-<option value="Mango">
+<option value="Queso">
+<option value="Yogurt">
 <option value="Lenteja">
 <option value="Frijol">
 <option value="Garbanzo">
-<option value="Queso">
-<option value="Yogurt">
-<option value="Mantequilla">
-<option value="Sal">
-<option value="Café">
-<option value="Té">
-<option value="Agua">
-<option value="Refresco">
-<option value="Jugo">
-<option value="Galletas">
-<option value="Miel">
-<option value="Atún">
-<option value="Sardina">
 </datalist>
 
 <label>Precio Anterior (Bs)</label>
@@ -208,38 +146,9 @@ placeholder="Escriba un producto..."
 
 <button onclick="calcular()">Calcular</button>
 
-</section>
-
-<section>
-
-<h2>Resultados</h2>
-
-<div class="tarjetas">
-
-<div class="tarjeta">
-<h3>Incremento</h3>
-<p id="incremento">0 Bs</p>
+<div class="resultado" id="resultado">
+Aquí aparecerán los resultados.
 </div>
-
-<div class="tarjeta">
-<h3>% Aumento</h3>
-<p id="porcentaje">0%</p>
-</div>
-
-<div class="tarjeta">
-<h3>Diferencia</h3>
-<p id="diferencia">0 Bs</p>
-</div>
-
-</div>
-
-<div id="detalle"></div>
-
-<div class="barra">
-<div class="progreso" id="barra"></div>
-</div>
-
-<h3 id="estado"></h3>
 
 </section>
 
@@ -247,33 +156,11 @@ placeholder="Escriba un producto..."
 
 <h2>Caso de Estudio</h2>
 
-<table>
-
-<tr>
-<th>Producto</th>
-<th>Antes</th>
-<th>Ahora</th>
-</tr>
-
-<tr>
-<td>Arroz</td>
-<td>8 Bs</td>
-<td>11 Bs</td>
-</tr>
-
-<tr>
-<td>Papa</td>
-<td>7 Bs</td>
-<td>10 Bs</td>
-</tr>
-
-<tr>
-<td>Aceite</td>
-<td>12 Bs</td>
-<td>18 Bs</td>
-</tr>
-
-</table>
+<p>
+Arroz: de 8 Bs a 11 Bs<br>
+Papa: de 7 Bs a 10 Bs<br>
+Aceite: de 12 Bs a 18 Bs
+</p>
 
 </section>
 
@@ -282,74 +169,80 @@ placeholder="Escriba un producto..."
 <h2>Conclusiones</h2>
 
 <p>
-Los incrementos de precios afectan directamente el presupuesto
-de las familias y reducen su capacidad de compra.
+Los aumentos de precios reducen el poder adquisitivo de las familias
+y elevan el gasto mensual destinado a la alimentación.
 </p>
 
 </section>
 
 <footer>
-Computación Científica I - Simulador de Precios de Alimentos
+Proyecto de Computación Científica I
 </footer>
 
 <script>
 
 function calcular(){
 
-let anterior=parseFloat(document.getElementById("anterior").value);
-let actual=parseFloat(document.getElementById("actual").value);
-let cantidad=parseFloat(document.getElementById("cantidad").value);
-let semanas=parseFloat(document.getElementById("semanas").value);
+let anterior =
+parseFloat(document.getElementById("anterior").value);
+
+let actual =
+parseFloat(document.getElementById("actual").value);
+
+let cantidad =
+parseFloat(document.getElementById("cantidad").value);
+
+let semanas =
+parseFloat(document.getElementById("semanas").value);
 
 if(
-isNaN(anterior)||
-isNaN(actual)||
-isNaN(cantidad)||
+isNaN(anterior) ||
+isNaN(actual) ||
+isNaN(cantidad) ||
 isNaN(semanas)
 ){
 alert("Complete todos los campos");
 return;
 }
 
-let incremento=actual-anterior;
-let porcentaje=(incremento/anterior)*100;
+let incremento =
+actual - anterior;
 
-let gastoAnterior=
-anterior*cantidad*semanas;
+let porcentaje =
+(incremento / anterior) * 100;
 
-let gastoActual=
-actual*cantidad*semanas;
+let gastoAnterior =
+anterior * cantidad * semanas;
 
-let diferencia=
-gastoActual-gastoAnterior;
+let gastoActual =
+actual * cantidad * semanas;
 
-document.getElementById("incremento").innerHTML=
-incremento.toFixed(2)+" Bs";
+let diferencia =
+gastoActual - gastoAnterior;
 
-document.getElementById("porcentaje").innerHTML=
-porcentaje.toFixed(2)+" %";
+let estado = "🟢 Aumento Bajo";
 
-document.getElementById("diferencia").innerHTML=
-diferencia.toFixed(2)+" Bs";
-
-document.getElementById("detalle").innerHTML=
-"<br><b>Gasto anterior:</b> "+gastoAnterior.toFixed(2)+" Bs"+
-"<br><b>Gasto actual:</b> "+gastoActual.toFixed(2)+" Bs";
-
-let estado="🟢 Aumento Bajo";
-
-if(porcentaje>20){
-estado="🟡 Aumento Moderado";
+if(porcentaje > 20){
+estado = "🟡 Aumento Moderado";
 }
 
-if(porcentaje>50){
-estado="🔴 Aumento Crítico";
+if(porcentaje > 50){
+estado = "🔴 Aumento Crítico";
 }
 
-document.getElementById("estado").innerHTML=estado;
+document.getElementById("resultado").innerHTML =
 
-document.getElementById("barra").style.width=
-Math.min(porcentaje,100)+"%";
+"<b>Incremento:</b> " + incremento.toFixed(2) + " Bs<br><br>" +
+
+"<b>Porcentaje de aumento:</b> " + porcentaje.toFixed(2) + "%<br><br>" +
+
+"<b>Gasto anterior:</b> " + gastoAnterior.toFixed(2) + " Bs<br><br>" +
+
+"<b>Gasto actual:</b> " + gastoActual.toFixed(2) + " Bs<br><br>" +
+
+"<b>Diferencia:</b> " + diferencia.toFixed(2) + " Bs<br><br>" +
+
+"<b>Estado:</b> " + estado;
 
 }
 
