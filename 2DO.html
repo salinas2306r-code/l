@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Precios de Alimentos</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4fff0;
+margin:0;
+padding:0;
+}
+
+header{
+background:#7ED957;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+section{
+background:white;
+width:90%;
+max-width:1000px;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+color:#4a8f2f;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:5px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+background:#7ED957;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#63c245;
+}
+
+.tarjetas{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.tarjeta{
+background:#eefbe7;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+
+.barra{
+width:100%;
+height:30px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.progreso{
+height:100%;
+background:#7ED957;
+width:0%;
+transition:1s;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#7ED957;
+color:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#7ED957;
+color:white;
+margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🛒 SIMULADOR DE PRECIOS DE ALIMENTOS</h1>
+<p>Computación Científica I</p>
+<p>Carrera de Matemática</p>
+<p>Estudiante: Salinas Ramos Diego</p>
+</header>
+
+<section>
+<h2>Contexto</h2>
+<p>
+Este simulador permite analizar cómo el aumento de precios de los
+alimentos afecta el presupuesto familiar y el poder adquisitivo.
+</p>
+</section>
+
+<section>
+
+<h2>Ingreso de Datos</h2>
+
+<label>Producto</label>
+
+<input
+type="text"
+id="producto"
+list="productos"
+placeholder="Escriba un producto..."
+>
+
+<datalist id="productos">
+<option value="Arroz">
+<option value="Papa">
+<option value="Aceite">
+<option value="Azúcar">
+<option value="Leche">
+<option value="Pollo">
+<option value="Carne de Res">
+<option value="Carne de Cerdo">
+<option value="Pescado">
+<option value="Huevos">
+<option value="Pan">
+<option value="Harina">
+<option value="Fideo">
+<option value="Avena">
+<option value="Quinua">
+<option value="Tomate">
+<option value="Cebolla">
+<option value="Zanahoria">
+<option value="Lechuga">
+<option value="Espinaca">
+<option value="Brócoli">
+<option value="Repollo">
+<option value="Pepino">
+<option value="Manzana">
+<option value="Naranja">
+<option value="Mandarina">
+<option value="Banano">
+<option value="Papaya">
+<option value="Piña">
+<option value="Sandía">
+<option value="Uva">
+<option value="Durazno">
+<option value="Mango">
+<option value="Lenteja">
+<option value="Frijol">
+<option value="Garbanzo">
+<option value="Queso">
+<option value="Yogurt">
+<option value="Mantequilla">
+<option value="Sal">
+<option value="Café">
+<option value="Té">
+<option value="Agua">
+<option value="Refresco">
+<option value="Jugo">
+<option value="Galletas">
+<option value="Miel">
+<option value="Atún">
+<option value="Sardina">
+</datalist>
+
+<label>Precio Anterior (Bs)</label>
+<input type="number" id="anterior">
+
+<label>Precio Actual (Bs)</label>
+<input type="number" id="actual">
+
+<label>Cantidad por Semana</label>
+<input type="number" id="cantidad">
+
+<label>Número de Semanas</label>
+<input type="number" id="semanas">
+
+<button onclick="calcular()">Calcular</button>
+
+</section>
+
+<section>
+
+<h2>Resultados</h2>
+
+<div class="tarjetas">
+
+<div class="tarjeta">
+<h3>Incremento</h3>
+<p id="incremento">0 Bs</p>
+</div>
+
+<div class="tarjeta">
+<h3>% Aumento</h3>
+<p id="porcentaje">0%</p>
+</div>
+
+<div class="tarjeta">
+<h3>Diferencia</h3>
+<p id="diferencia">0 Bs</p>
+</div>
+
+</div>
+
+<div id="detalle"></div>
+
+<div class="barra">
+<div class="progreso" id="barra"></div>
+</div>
+
+<h3 id="estado"></h3>
+
+</section>
+
+<section>
+
+<h2>Caso de Estudio</h2>
+
+<table>
+
+<tr>
+<th>Producto</th>
+<th>Antes</th>
+<th>Ahora</th>
+</tr>
+
+<tr>
+<td>Arroz</td>
+<td>8 Bs</td>
+<td>11 Bs</td>
+</tr>
+
+<tr>
+<td>Papa</td>
+<td>7 Bs</td>
+<td>10 Bs</td>
+</tr>
+
+<tr>
+<td>Aceite</td>
+<td>12 Bs</td>
+<td>18 Bs</td>
+</tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2>Conclusiones</h2>
+
+<p>
+Los incrementos de precios afectan directamente el presupuesto
+de las familias y reducen su capacidad de compra.
+</p>
+
+</section>
+
+<footer>
+Computación Científica I - Simulador de Precios de Alimentos
+</footer>
+
+<script>
+
+function calcular(){
+
+let anterior=parseFloat(document.getElementById("anterior").value);
+let actual=parseFloat(document.getElementById("actual").value);
+let cantidad=parseFloat(document.getElementById("cantidad").value);
+let semanas=parseFloat(document.getElementById("semanas").value);
+
+if(
+isNaN(anterior)||
+isNaN(actual)||
+isNaN(cantidad)||
+isNaN(semanas)
+){
+alert("Complete todos los campos");
+return;
+}
+
+let incremento=actual-anterior;
+let porcentaje=(incremento/anterior)*100;
+
+let gastoAnterior=
+anterior*cantidad*semanas;
+
+let gastoActual=
+actual*cantidad*semanas;
+
+let diferencia=
+gastoActual-gastoAnterior;
+
+document.getElementById("incremento").innerHTML=
+incremento.toFixed(2)+" Bs";
+
+document.getElementById("porcentaje").innerHTML=
+porcentaje.toFixed(2)+" %";
+
+document.getElementById("diferencia").innerHTML=
+diferencia.toFixed(2)+" Bs";
+
+document.getElementById("detalle").innerHTML=
+"<br><b>Gasto anterior:</b> "+gastoAnterior.toFixed(2)+" Bs"+
+"<br><b>Gasto actual:</b> "+gastoActual.toFixed(2)+" Bs";
+
+let estado="🟢 Aumento Bajo";
+
+if(porcentaje>20){
+estado="🟡 Aumento Moderado";
+}
+
+if(porcentaje>50){
+estado="🔴 Aumento Crítico";
+}
+
+document.getElementById("estado").innerHTML=estado;
+
+document.getElementById("barra").style.width=
+Math.min(porcentaje,100)+"%";
+
+}
+
+</script>
+
+</body>
+</html>
